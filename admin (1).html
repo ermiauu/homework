@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مدیریت تکالیف</title><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><meta name="theme-color" content="#4f46e5"><style>
+:root{--a:#4f46e5;--b:#9333ea;--c:#db2777;--bg:#eef0fb;--card:#fff;--text:#202544;--line:#e4e5f5;--soft:#f5f5ff}
+.dark{--bg:#11132a;--card:#1c1f3d;--text:#eceeff;--line:#343863;--soft:#25294d;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{font-family:var(--font,Tahoma),Tahoma,sans-serif;margin:0;background:var(--bg);color:var(--text);line-height:1.9}
+header{background:linear-gradient(135deg,var(--a),var(--b) 60%,var(--c));color:#fff;text-align:center;padding:24px 16px 56px;border-radius:0 0 32px 32px}
+header h1{margin:6px 0;font-size:24px}header p{margin:0;font-size:13px}
+main{max-width:600px;margin:-36px auto 0;padding:0 14px 40px;overflow-wrap:anywhere}
+.card{background:var(--card);border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 8px 24px #0000001a}
+h3{margin:0 0 6px}.pre{white-space:pre-wrap;margin:6px 0}
+input,textarea,select{width:100%;font:inherit;color:inherit;background:var(--soft);border:2px solid var(--line);border-radius:13px;padding:10px;margin:4px 0 10px}
+input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:#7c3aed}
+button,.btn{display:inline-block;border:0;border-radius:13px;padding:10px 16px;font:inherit;font-weight:bold;font-size:14px;color:#fff;background:linear-gradient(135deg,var(--a),var(--b));text-decoration:none;cursor:pointer;margin:4px 0 4px 6px}
+.green{background:#059669}.red{background:#be123c}.wide{width:100%;padding:14px;margin:4px 0}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{flex:1;margin:0;padding:10px 2px;font-size:12px;background:var(--card);color:var(--text)}.tabs button.on{background:var(--a);color:#fff}
+.chip{display:inline-block;background:var(--soft);border-radius:20px;padding:2px 12px;font-size:12px;margin-left:6px}
+.warn{background:#fde68a;color:#713f12}.late{background:#fecdd3;color:#881337}
+img{max-width:100%;border-radius:14px;margin-top:8px}.done{opacity:.55}
+.bar{height:14px;background:var(--line);border-radius:9px;overflow:hidden}.bar div{height:100%;background:#059669}
+.dot{width:30px;height:30px;padding:0;border-radius:50%;border:2px solid #fff;margin:4px}
+.row{display:flex;align-items:center;gap:8px;margin-top:8px}
+.t-ocean{--a:#0369a1;--b:#0e7490;--c:#0f766e;--bg:#e0f6fb;--soft:#effbff;--line:#bfe6f0}
+.t-forest{--a:#047857;--b:#15803d;--c:#4d7c0f;--bg:#e9f7e6;--soft:#f4fcf1;--line:#cde8c5}
+.t-sunset{--a:#c2410c;--b:#e11d48;--c:#9333ea;--bg:#fff1e6;--soft:#fff8f2;--line:#fbd9c0}
+.t-candy{--a:#be185d;--b:#c026d3;--c:#7c3aed;--bg:#fdeaf6;--soft:#fff5fb;--line:#f6c9e4}
+.t-galaxy{--a:#6d28d9;--b:#4338ca;--c:#0e7490;--bg:#0b0820;--card:#191338;--text:#f1edff;--line:#3b2f6e;--soft:#241b4d;color-scheme:dark}
+.t-black{--a:#0f766e;--b:#1d4ed8;--c:#111827;--bg:#000;--card:#121212;--text:#f5f5f5;--line:#333;--soft:#1d1d1d;color-scheme:dark}
+.t-lavender{--a:#7c3aed;--b:#a855f7;--c:#6366f1;--bg:#f3edff;--soft:#faf7ff;--line:#ddd0fb}
+.t-mint{--a:#0f766e;--b:#0d9488;--c:#0891b2;--bg:#e3faf4;--soft:#f2fffb;--line:#bdeede}
+.t-sky{--a:#2563eb;--b:#0284c7;--c:#4f46e5;--bg:#e8f2ff;--soft:#f5f9ff;--line:#c9defc}
+.t-gold{--a:#92400e;--b:#b45309;--c:#a16207;--bg:#fff7dc;--soft:#fffbef;--line:#f4dfa0}
+.t-cherry{--a:#9f1239;--b:#be123c;--c:#e11d48;--bg:#ffecef;--soft:#fff6f7;--line:#fbcbd3}
+.t-night{--a:#1d4ed8;--b:#1e40af;--c:#312e81;--bg:#071426;--card:#0f2038;--text:#e8f1ff;--line:#213a5e;--soft:#16294a;color-scheme:dark}
+.t-chocolate{--a:#7c2d12;--b:#9a3412;--c:#451a03;--bg:#1f140f;--card:#2e1f18;--text:#fff1e6;--line:#4f372b;--soft:#3a281f;color-scheme:dark}
+.card{border:1px solid var(--line);animation:up .35s ease both}@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){.card{animation:none}}
+.icon{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:15px;background:var(--soft);font-size:24px;margin-left:10px}
+.title{display:flex;align-items:center}.title h3{margin:0}
+#app{padding-bottom:110px}
+#app .tabs{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);width:calc(100% - 20px);max-width:580px;z-index:9;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:6px;margin:0;box-shadow:0 8px 30px #0004}
+#app .tabs button{background:transparent;line-height:1.5;font-size:11px}#app .tabs button.on{background:linear-gradient(135deg,var(--a),var(--b));color:#fff}
+.tabs span{display:block;font-size:21px}
+summary{cursor:pointer;font-weight:bold}
+.themes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.themes button{margin:0}.themes button.on{outline:3px solid var(--text)}
+.avatar{width:96px;height:96px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 6px 18px #0004;background:var(--soft);display:inline-grid;place-items:center;font-size:48px;margin:0}
+.center{text-align:center}#app .tabs button{min-width:0}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.grid button{margin:0;padding:6px 0;font-size:26px;background:var(--soft)}.grid button.on{outline:3px solid var(--a)}
+.game{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:ltr}.game button{margin:0;padding:0;aspect-ratio:1;font-size:30px}.game button.open{background:var(--soft)}
+.medal{display:flex;justify-content:space-between;background:var(--soft);border-radius:13px;padding:8px 12px;margin-top:6px}.medal.locked{opacity:.45;filter:grayscale(1)}
+.float{position:fixed;bottom:-40px;z-index:1;pointer-events:none;font-size:26px;opacity:.7;animation:rise 12s linear infinite}@keyframes rise{to{transform:translateY(-115vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.float{display:none}}
+.previewbar{background:#fde68a;color:#713f12;text-align:center;padding:8px;font-weight:bold}
+.chips button{padding:5px 12px;margin:3px 0 3px 6px;font-size:13px}
+.vpn{background:#fde68a;color:#713f12;border-radius:16px;padding:12px;margin-bottom:12px;text-align:center;font-weight:bold}
+.timer{font-size:48px;text-align:center;direction:ltr}
+.offpage{margin-top:0;padding-top:40px;text-align:center}.workers{font-size:56px;display:flex;justify-content:center;gap:12px;margin-bottom:18px}
+.workers span{display:inline-block;animation:bounce 1.2s ease-in-out infinite}.workers span:nth-child(2){animation-delay:.2s}.workers span:nth-child(3){animation-delay:.4s}
+.workers span:last-child{animation:spin 3s linear infinite}@keyframes bounce{50%{transform:translateY(-22px) rotate(8deg)}}@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.workers span{animation:none!important}}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal button{margin:0;padding:8px 0;background:var(--soft);color:var(--text);border-radius:10px;font-size:13px}
+.cal button.fri{color:#e11d48}.cal button.today{outline:2px solid var(--a)}.cal button.mark{background:#fde68a;color:#713f12}.cal button.sel{background:var(--a);color:#fff}
+.calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.calhead button{margin:0;padding:6px 10px}.picker{margin-bottom:10px}
+.stars{display:flex;direction:ltr;justify-content:center}.stars button{background:none;font-size:36px;margin:0;padding:4px 6px;filter:grayscale(1);opacity:.4}.stars button.on{filter:none;opacity:1}
+.savebar{position:sticky;bottom:8px;z-index:5;display:flex;flex-wrap:wrap;gap:6px}.savebar>*{flex:1}.savebar .previewbar{flex-basis:100%;font-size:12px;padding:2px;border-radius:10px}.savebar .wide{width:auto;margin:0;padding:11px 6px;font-size:13px}#app .tabs.top{position:static;transform:none;width:100%;margin-bottom:12px}#app .tabs.top button{font-size:13px}
+a.wide{display:block;text-align:center;margin:4px 0}
+.confetti{position:fixed;top:-20px;z-index:20;pointer-events:none;animation:fall 2.5s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(500deg)}}
+.btn.big,button.big{display:block;width:100%;text-align:center;font-size:19px;padding:18px;margin:10px 0;border-radius:18px;box-shadow:0 8px 20px #0003}
+</style></head><body>
+<header><h1>🛠 مدیریت تکالیف</h1><p>بعد از تغییرات، دکمهٔ انتشار مستقیم را بزنید</p></header>
+<main id="app" hidden>
+<div class="tabs top"><button data-p="tasks">📝 تکالیف</button><button data-p="content">📢 محتوا</button><button data-p="tools">🧰 ابزارها</button><button data-p="settings">⚙️ تنظیمات</button></div>
+<section id="p-tasks"><div class="card" id="stats"></div>
+<div class="card"><h3 id="ft">➕ تکلیف جدید</h3>
+<input id="subject" placeholder="نام درس"><div class="chips" id="quick"></div><textarea id="body" rows="3" placeholder="توضیح تکلیف"></textarea>
+<label>تاریخ اعلام<input type="date" id="date"></label><div id="dh"></div>
+<label>مهلت (اختیاری)<input type="date" id="due"></label><div class="chips" id="quickdue"></div><div id="uh"></div>
+<label>📎 فایل یا عکس تکلیف<input type="file" id="file"></label>
+<label>✅ پاسخ‌نامه (فقط وقتی می‌خواهید منتشر شود)<input type="file" id="answer"></label>
+<label>🔗 لینک ویدیوی آموزشی (اختیاری)<input type="url" id="video" dir="ltr" placeholder="https://..."></label>
+<label class="row"><input type="checkbox" id="pin">📌 سنجاق شود</label>
+<button class="wide" id="add">ثبت تکلیف</button></div>
+<div class="card"><input type="search" id="find" placeholder="🔍 جستجو در تکلیف‌ها"><select id="filter"><option value="all">همهٔ تکلیف‌ها</option><option value="noanswer">بدون پاسخ‌نامه</option><option value="open">مهلت‌دار و باز</option><option value="today">امروز</option></select></div><button id="undo" class="wide" hidden>↩️ برگرداندن تکلیف حذف‌شده</button><div id="list"></div>
+</section>
+<section id="p-content"><div class="card"><h3>⚡ اطلاعیهٔ آماده</h3><div class="chips" id="templates"></div></div><div class="card"><h3>📨 متن آمادهٔ کانال</h3><button id="mktext">ساخت و کپی متن امروز</button><textarea id="chtext" rows="6" readonly hidden></textarea></div><div class="card"><h3>📢 اطلاعیه‌ها (هر خط یک اطلاعیه)</h3><textarea id="news" rows="3"></textarea></div>
+<div class="card"><h3>📚 جزوه‌ها</h3><input id="dt" placeholder="عنوان جزوه"><input type="file" id="df"><button id="adddoc">افزودن جزوه</button><div id="docs"></div></div>
+<div class="card"><h3>📝 امتحان‌ها</h3><input id="ex" placeholder="نام درس امتحان"><input type="date" id="exd"><button id="addex">افزودن امتحان</button><div id="exams"></div></div>
+</section>
+<section id="p-tools"><div class="card"><h3>🎲 انتخاب تصادفی دانش‌آموز</h3><textarea id="names" rows="4" placeholder="هر خط یک نام (فقط روی گوشی شما ذخیره می‌شود)"></textarea><button id="pick">🎯 انتخاب کن</button><button id="groups">👥 گروه‌بندی</button><input type="number" id="gsize" min="2" value="4" aria-label="تعداد نفرات هر گروه"><p class="pre" id="picked"></p></div>
+<div class="card"><h3>⏱ زمان‌سنج کلاس</h3><input type="number" id="mins" min="1" max="180" value="10" aria-label="دقیقه"><div class="timer" id="clock">10:00</div><button id="tstart">▶️ شروع</button><button class="red" id="tstop">⏹ توقف</button></div>
+<div class="card"><h3>📄 خروجی اکسل</h3><button id="csv">⬇️ دانلود فهرست تکالیف</button></div></section>
+<section id="p-settings"><div class="card"><h3>🚀 انتشار مستقیم (بدون دانلود و آپلود)</h3><p id="tstate"></p><input type="password" id="token" dir="ltr" autocomplete="off" placeholder="توکن گیت‌هاب را اینجا بچسبانید"><button type="button" id="tsave">💾 ذخیرهٔ توکن</button><button type="button" class="red" id="tdel">🗑 حذف توکن</button>
+<a class="btn" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">🔑 ساخت توکن</a><p>🔒 توکن فقط روی همین گوشی ذخیره می‌شود. آن را به هیچ‌کس ندهید.</p></div><div class="card"><h3>🚧 غیرفعال‌سازی سایت</h3><p id="offstate"></p>
+<label class="row"><input type="checkbox" id="off">⛔ سایت خاموش باشد</label><textarea id="offText" rows="3" placeholder="متن صفحهٔ خاموشی (خالی = متن آمادهٔ ارمیا)"></textarea>
+<h3>⏰ خاموش و روشن خودکار</h3><label>خاموش شدن در تاریخ و ساعت<input type="datetime-local" id="offAt"></label><label>روشن شدن در تاریخ و ساعت<input type="datetime-local" id="onAt"></label>
+<label>هر روز خاموش از ساعت<input type="time" id="dayFrom"></label><label>تا ساعت<input type="time" id="dayTo"></label><button type="button" id="clearauto">🗑 پاک کردن زمان‌بندی</button>
+<p>ℹ️ بعد از تغییر، data.json را بسازید و آپلود کنید.</p></div><div class="card"><h3>📊 آمار درس‌ها</h3><div id="report"></div></div><div class="card"><h3>📦 حجم اطلاعات</h3><p id="size"></p><div class="bar"><div id="sizebar"></div></div><button class="red" id="clean">🧹 حذف تکلیف‌های قدیمی‌تر از ۳۰ روز</button></div>
+<div class="card"><h3>♻️ پشتیبان‌گیری</h3><button id="backup">⬇️ دانلود پشتیبان</button><label>بازیابی از فایل پشتیبان<input type="file" id="restore"></label></div><div class="card"><h3>🔗 لینک دانش‌آموزان</h3><input id="link" dir="ltr" readonly><button id="copylink">📋 کپی لینک</button><button id="copymsg">💬 کپی پیام دعوت</button><button id="sharelink">📤 اشتراک‌گذاری</button><a class="btn green" id="openlink" target="_blank" rel="noopener">👀 دیدن سایت</a></div>
+<div class="card"><h3>🎛 تنظیمات صفحهٔ دانش‌آموز</h3><input id="title" placeholder="عنوان سایت (خالی = تکالیف کلاس)"><textarea id="welcome" rows="2" placeholder="پیام خوش‌آمدگویی"></textarea>
+<label>🎨 تم پیش‌فرض<select id="deftheme"><option value="light">☀️ روشن</option><option value="dark">🌙 تیره</option><option value="ocean">🌊 اقیانوس</option><option value="forest">🌿 جنگل</option><option value="sunset">🌅 غروب</option><option value="candy">🍭 آبنباتی</option><option value="galaxy">🌌 کهکشان</option><option value="black">🖤 مشکی</option><option value="lavender">💜 یاسی</option><option value="mint">🍃 نعنایی</option><option value="sky">☁️ آسمانی</option><option value="gold">🏅 طلایی</option><option value="cherry">🍒 آلبالویی</option><option value="night">🌃 شب آبی</option><option value="chocolate">🍫 شکلاتی</option></select></label>
+<label>🆘 لینک تماس پشتیبانی<input type="url" id="support" dir="ltr" placeholder="https://..."></label>
+<label class="row"><input type="checkbox" id="needreact">👍 تیک ری‌اکشن لازم باشد</label>
+<label class="row"><input type="checkbox" data-show="docs">📚 نمایش جزوه‌ها</label><label class="row"><input type="checkbox" data-show="plan">🗓 نمایش تقویم و امتحان‌ها</label><label class="row"><input type="checkbox" data-show="fb">💌 نمایش نظرات</label>
+<p>ℹ️ بعد از تغییر تنظیمات، data.json را بسازید و آپلود کنید.</p></div>
+<div class="card"><h3>🏫 نام کلاس و مدرسه</h3><input id="school" placeholder="مثلاً: کلاس هشتم - مدرسهٔ ..."><label>📢 لینک کانال تکالیف<input type="url" id="channel" dir="ltr" placeholder="https://..."></label><label>👥 لینک پیش‌پرشدهٔ فرم گوگل (برای دیدن اسامی)<input type="url" id="form" dir="ltr" placeholder="https://docs.google.com/forms/..."></label><label>💌 لینک پیش‌پرشدهٔ فرم نظرات و ستاره<input type="url" id="fbform" dir="ltr" placeholder="https://docs.google.com/forms/..."></label></div>
+</section>
+<div class="savebar"><div class="previewbar" id="dirty" hidden>⚠️ تغییرات منتشرنشده دارید</div><a class="btn wide" href="./?preview">👀 پیش‌نمایش قبل از انتشار</a><button class="wide green" id="publish">🚀 انتشار مستقیم</button><button class="wide" id="save">💾 ساخت فایل data.json</button><a class="btn wide" id="upload" target="_blank" rel="noopener" hidden>⬆️ رفتن به صفحهٔ آپلود</a></div></main>
+<main id="msg"><div class="card">در حال بارگذاری...</div></main>
+<script>
+const $=id=>document.getElementById(id);
+function el(tag,props,...kids){const e=Object.assign(document.createElement(tag),props||{});e.append(...kids.filter(Boolean));return e}
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fa=s=>new Date(s+'T12:00').toLocaleDateString('fa-IR',{weekday:'long',month:'long',day:'numeric'});
+const left=s=>Math.round((new Date(s+'T12:00')-new Date(iso(new Date())+'T12:00'))/864e5);
+const isForm=u=>/^https:\/\/docs\.google\.com\/forms\/(u\/\d+\/)?d\/e\/[\w-]+\/viewform\?.*entry\.\d+=/.test(u||'');
+function isOff(d,now=new Date()){const at=s=>s?new Date(s).getTime():NaN,n=now.getTime(),off=at(d.offAt),on=at(d.onAt);
+  const hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),f=d.dayFrom,t=d.dayTo;
+  const daily=!!(f&&t&&f!=t&&(f<t?hm>=f&&hm<t:hm>=f||hm<t));
+  return daily||!!(d.off&&!(on<=n))||(off<=n&&!(on>off&&on<=n))}
+const JF=new Intl.DateTimeFormat('en-US-u-ca-persian',{year:'numeric',month:'numeric',day:'numeric'});
+const jal=d=>{const o={};JF.formatToParts(d).forEach(p=>o[p.type]=parseInt(p.value,10));return o};
+const MONTHS=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+function calendar(box,selected,onPick,marks={}){let ref=selected?new Date(selected+'T12:00'):new Date();ref.setHours(12,0,0,0);
+  const num=n=>n.toLocaleString('fa-IR',{useGrouping:false});
+  (function render(){const now=jal(ref),first=addDays(ref,1-now.day);const days=[];for(let d=first;jal(d).month==now.month;d=addDays(d,1))days.push(d);
+    const nav=(text,date)=>el('button',{type:'button',textContent:text,onclick:()=>{ref=date;render()}});
+    const grid=el('div',{className:'cal'},...['ش','ی','د','س','چ','پ','ج'].map(x=>el('b',{textContent:x})));
+    for(let i=0;i<(first.getDay()+1)%7;i++)grid.append(el('span'));
+    days.forEach(d=>{const key=iso(d),b=el('button',{type:'button',textContent:num(jal(d).day)+(marks[key]?'•':''),onclick:()=>{selected=key;onPick(key);render()}});
+      b.dataset.d=key;b.className=[key==selected?'sel':'',key==iso(new Date())?'today':'',d.getDay()==5?'fri':'',marks[key]?'mark':''].join(' ');grid.append(b)});
+    box.replaceChildren(el('div',{className:'calhead'},nav('→ قبل',addDays(first,-1)),el('b',{textContent:MONTHS[now.month-1]+' '+num(now.year)}),nav('بعد ←',addDays(days[days.length-1],1))),grid)})()}
+function countdown(s){const n=left(s);return el('span',{className:'chip '+(n<0?'late':n<2?'warn':''),textContent:n<0?'مهلت تمام شد':n==0?'⏳ امروز':n==1?'⏳ فردا':'⏳ '+n.toLocaleString('fa-IR')+' روز مانده'})}
+const empty=()=>({updated:0,items:[],news:[],exams:[],docs:[],school:'',channel:'',form:'',fbform:'',title:'',welcome:'',deftheme:'light',noreact:false,hide:{},support:'',off:false,offAt:'',onAt:'',dayFrom:'',dayTo:'',offText:''});
+async function fetchData(){try{const r=await fetch('data.json?admin=1&t='+Date.now(),{cache:'no-store'});if(r.status==404)return empty();if(!r.ok)return null;return Object.assign(empty(),await r.json())}catch(e){return null}}
+
+let removed=null,data,editing=null,copied=null,showTasks=()=>{};
+let published=null;
+const plain=d=>JSON.stringify({...d,updated:0});
+const dirty=()=>$('dirty').hidden=plain(data)==published;
+const stash=()=>{data.updated=Date.now();put('draft',JSON.stringify(data));dirty()};
+function hint(i,h){$(h).textContent=$(i).value?'📆 '+fa($(i).value):''}
+$('date').onchange=()=>hint('date','dh');$('due').onchange=()=>hint('due','uh');
+function reset(){editing=null;copied=null;['subject','body','due','file','answer','video'].forEach(i=>$(i).value='');$('pin').checked=false;$('date').value=iso(new Date());hint('date','dh');hint('due','uh');$('ft').textContent='➕ تکلیف جدید';$('add').textContent='ثبت تکلیف'}
+async function readFile(f){if(!f)return null;let url,name=f.name;
+  if(/^image\/(jpeg|png|webp)$/.test(f.type)){const b=await createImageBitmap(f),k=Math.min(1,1600/Math.max(b.width,b.height)),c=el('canvas',{width:b.width*k,height:b.height*k}),x=c.getContext('2d');
+    x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);url=c.toDataURL('image/jpeg',.8);name=name.replace(/\.\w+$/,'')+'.jpg'}
+  else url=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
+  return{name,data:url}}
+const row=(text,...btns)=>el('div',{className:'card'},el('div',{textContent:text}),...btns);
+const btn=(text,fn,cls)=>el('button',{textContent:text,onclick:fn,className:cls||''});
+const matches=t=>{const q=$('find').value.trim(),f=$('filter').value;
+  return (t.subject+' '+t.body).includes(q)&&(f=='all'||(f=='noanswer'&&!t.answer)||(f=='open'&&t.due&&left(t.due)>=0)||(f=='today'&&t.date==iso(new Date())))};
+function extras(){const n=v=>v.toLocaleString('fa-IR'),count={};data.items.forEach(t=>count[t.subject]=(count[t.subject]||0)+1);
+  const top=Object.entries(count).sort((a,b)=>b[1]-a[1]);
+  $('quick').replaceChildren(...top.slice(0,8).map(([name])=>el('button',{type:'button',textContent:name,onclick:()=>$('subject').value=name})));
+  const max=top.length?top[0][1]:1;$('report').replaceChildren(...(top.length?top.map(([name,c])=>{const fill=el('div');fill.style.width=c/max*100+'%';return el('div',null,el('div',{textContent:name+' : '+n(c)+' تکلیف'}),el('div',{className:'bar'},fill))}):[el('p',{textContent:'هنوز تکلیفی ثبت نشده است.'})]));
+  const soon=data.items.filter(t=>t.due&&left(t.due)>=0&&left(t.due)<=1).length;if(soon)$('report').prepend(el('p',{textContent:'⏰ '+n(soon)+' تکلیف مهلتشان امروز یا فرداست'}))}
+function draw(){extras();const n=v=>v.toLocaleString('fa-IR');
+  const mb=new Blob([JSON.stringify(data)]).size/1e6;$('size').textContent=n(Math.round(mb*100)/100)+' مگابایت از حدود '+n(20)+' مگابایت'+(mb>16?' ⚠️ نزدیک حد مجاز':'');$('sizebar').style.width=Math.min(100,mb*5)+'%';$('stats').textContent='📝 تکلیف: '+n(data.items.length)+'  |  ✅ پاسخ‌نامه: '+n(data.items.filter(t=>t.answer).length)+'  |  📚 جزوه: '+n(data.docs.length);$('list').replaceChildren(...data.items.filter(matches).reverse().map(t=>row(t.subject+' — '+fa(t.date)+(t.answer?' ✅':''),
+  btn('ویرایش / پاسخ‌نامه',()=>{reset();editing=t.id;['subject','body','date','due','video'].forEach(i=>$(i).value=t[i]||'');$('pin').checked=!!t.pin;hint('date','dh');hint('due','uh');$('ft').textContent='✏️ ویرایش (فایل جدید انتخاب نکنید تا قبلی بماند)';$('add').textContent='ذخیرهٔ تغییرات';scrollTo(0,0)}),
+  btn(t.pin?'📌 برداشتن سنجاق':'📌 سنجاق',()=>{t.pin=!t.pin;if(editing==t.id)reset();stash();draw()}),
+  t.due?btn('⏳ تمدید یک روز',()=>{const d=new Date(t.due+'T12:00');d.setDate(d.getDate()+1);t.due=iso(d);if(editing==t.id)reset();stash();draw();alert('مهلت جدید: '+fa(t.due))}):'',
+  btn('💬 کپی متن',async()=>{const text=['📚 '+t.subject,t.body,t.due?'⏰ مهلت: '+fa(t.due):''].filter(Boolean).join('\n');try{await navigator.clipboard.writeText(text);alert('کپی شد ✅')}catch(e){prompt('متن را کپی کنید:',text)}}),
+  btn('📋 کپی تکلیف',()=>{reset();['subject','body','video'].forEach(i=>$(i).value=t[i]||'');copied=t.file;$('ft').textContent='📋 تکلیف جدید از روی قبلی (فایل تکلیف هم کپی می‌شود)';scrollTo(0,0)}),
+  t.answer?btn('حذف پاسخ‌نامه',()=>{t.answer=null;if(editing==t.id)reset();stash();draw()}):'',
+  btn('حذف',()=>{if(confirm('حذف شود؟')){removed=t;$('undo').hidden=false;data.items=data.items.filter(x=>x!==t);if(editing==t.id)reset();stash();draw()}},'red'))));
+  $('docs').replaceChildren(...data.docs.map(x=>row(x.title,btn('حذف',()=>{if(confirm('حذف شود؟')){data.docs=data.docs.filter(y=>y!==x);stash();draw()}},'red'))));
+  $('exams').replaceChildren(...data.exams.map(x=>row(x.title+' — '+fa(x.date),btn('حذف',()=>{data.exams=data.exams.filter(y=>y!==x);stash();draw()},'red'))))}
+$('add').onclick=async()=>{const subject=$('subject').value.trim();if(!subject||!$('date').value)return alert('نام درس و تاریخ را وارد کنید.');
+  const video=$('video').value.trim();if(video&&!/^https?:\/\//i.test(video))return alert('لینک ویدیو باید با https:// شروع شود.');
+  $('add').disabled=true;try{const old=data.items.find(t=>t.id==editing);
+  const t={id:old?old.id:Date.now().toString(36),subject,body:$('body').value,date:$('date').value,due:$('due').value,video,pin:$('pin').checked,
+    file:await readFile($('file').files[0])||(old?old.file:copied),answer:await readFile($('answer').files[0])||(old?old.answer:null)};
+  if(old)data.items[data.items.indexOf(old)]=t;else data.items.push(t);stash();reset();draw();alert('ثبت شد. در پایان data.json را بسازید و آپلود کنید.')}
+  catch(e){alert('خواندن فایل ناموفق بود.')}finally{$('add').disabled=false}};
+$('adddoc').onclick=async()=>{const title=$('dt').value.trim(),f=$('df').files[0];if(!title||!f)return alert('عنوان و فایل جزوه را وارد کنید.');
+  try{data.docs.push({title,file:await readFile(f)});$('dt').value=$('df').value='';stash();draw()}catch(e){alert('خواندن فایل ناموفق بود.')}};
+$('addex').onclick=()=>{if(!$('ex').value.trim()||!$('exd').value)return alert('نام و تاریخ امتحان را وارد کنید.');data.exams.push({title:$('ex').value.trim(),date:$('exd').value});$('ex').value=$('exd').value='';stash();draw()};
+$('save').onclick=()=>{if(data.fbform&&!isForm(data.fbform))return alert('لینک فرم نظرات درست نیست.');
+  if(data.form&&!isForm(data.form))return alert('لینک فرم درست نیست. لینک پیش‌پرشده (دارای entry) را وارد کنید.');
+  if($('subject').value.trim()&&!confirm('تکلیف داخل فرم هنوز ثبت نشده. ادامه می‌دهید؟'))return;
+  stash();const blob=new Blob([JSON.stringify(data)],{type:'application/json'});
+  if(blob.size>20e6&&!confirm('حجم فایل زیاد است و شاید آپلود نشود. تکلیف‌های قدیمی را حذف کنید. ادامه؟'))return;
+  el('a',{href:URL.createObjectURL(blob),download:'data.json'}).click();$('upload').hidden=!$('upload').getAttribute('href')};
+fetchData().then(remote=>{let draft=null;try{draft=JSON.parse(get('draft'))}catch(e){}
+  if(!remote&&!draft){$('msg').textContent='اطلاعات قبلی دریافت نشد. برای جلوگیری از پاک شدن آرشیو، صفحه را دوباره بارگذاری کنید.';return}
+  data=draft&&(!remote||draft.updated>=remote.updated)?draft:remote;
+  data=Object.assign(empty(),data);
+  const show=p=>{['tasks','content','tools','settings'].forEach(n=>$('p-'+n).hidden=n!=p);document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p==p))};
+  document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>show(b.dataset.p));show('tasks');showTasks=()=>show('tasks');
+  const link=new URL('./',location.href).href;$('link').value=$('openlink').href=link;
+  const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);alert(m)}catch(e){prompt('متن را کپی کنید:',t)}};
+  const invite=()=>'🎒 سلام بچه‌ها!\nتکلیف‌ها و پاسخ‌نامه‌ها اینجاست:\n'+link+'\n🔐 روشن کردن VPN الزامی است.';
+  $('copylink').onclick=()=>copy(link,'لینک کپی شد ✅');$('copymsg').onclick=()=>copy(invite(),'پیام کپی شد ✅');
+  $('sharelink').onclick=async()=>{try{if(navigator.share)await navigator.share({text:invite()});else copy(invite(),'پیام کپی شد ✅')}catch(e){if(e.name!='AbortError')copy(invite(),'پیام کپی شد ✅')}};
+  if(location.hostname.endsWith('.github.io'))$('upload').href='https://github.com/'+location.hostname.split('.')[0]+'/'+location.pathname.split('/')[1]+'/upload/main';
+  function fill(){
+  $('school').value=data.school;$('school').oninput=()=>{data.school=$('school').value.trim();stash()};
+  $('channel').value=data.channel;$('channel').oninput=()=>{data.channel=$('channel').value.trim();stash()};
+  $('form').value=data.form;$('form').oninput=()=>{data.form=$('form').value.trim();stash()};
+  $('fbform').value=data.fbform;$('fbform').oninput=()=>{data.fbform=$('fbform').value.trim();stash()};
+  $('news').value=data.news.join('\n');$('news').oninput=()=>{data.news=$('news').value.split('\n').filter(s=>s.trim());stash()};
+  ['title','welcome','deftheme','support'].forEach(k=>{$(k).value=data[k];$(k).oninput=()=>{data[k]=$(k).value.trim();stash()}});
+  $('needreact').checked=!data.noreact;$('needreact').onchange=()=>{data.noreact=!$('needreact').checked;stash()};
+  document.querySelectorAll('[data-show]').forEach(c=>{const k=c.dataset.show;c.checked=!data.hide[k];c.onchange=()=>{data.hide={...data.hide,[k]:!c.checked};stash()}});
+  }
+  $('mktext').onclick=()=>{const today=iso(new Date()),list=data.items.filter(t=>t.date==today);
+    if(!list.length)return alert('برای امروز تکلیفی ثبت نشده است.');
+    const text=['📚 تکالیف '+fa(today),...list.map(t=>'\n🔹 '+t.subject+(t.body?'\n'+t.body:'')+(t.due?'\n⏰ مهلت: '+fa(t.due):'')),'\n🔗 '+link].join('\n');
+    $('chtext').value=text;$('chtext').hidden=false;copy(text,'متن کپی شد ✅')};
+  $('clean').onclick=()=>{const old=data.items.filter(t=>!t.pin&&left(t.date)<-30&&!(t.due&&left(t.due)>=-30));
+    if(!old.length)return alert('تکلیف قدیمی برای حذف وجود ندارد.');
+    if(confirm(old.length.toLocaleString('fa-IR')+' تکلیف قدیمی حذف شود؟ بهتر است اول پشتیبان بگیرید.')){data.items=data.items.filter(t=>!old.includes(t));reset();stash();draw()}};
+  $('backup').onclick=()=>el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'})),download:'backup-'+iso(new Date())+'.json'}).click();
+  $('restore').onchange=async()=>{const f=$('restore').files[0];if(!f)return;try{const d=JSON.parse(await f.text());
+      if(!d||!['items','news','exams','docs'].every(k=>Array.isArray(d[k])))throw 0;
+      if(confirm('اطلاعات فعلی با پشتیبان جایگزین شود؟')){data=Object.assign(empty(),d,{updated:Date.now()});put('draft',JSON.stringify(data));alert('بازیابی شد. حالا data.json را بسازید و آپلود کنید.');fill();autofill();reset();draw()}}
+    catch(e){alert('این فایل پشتیبان معتبر نیست.')}$('restore').value=''};
+  $('find').oninput=$('filter').onchange=()=>draw();
+  [['امروز',0],['فردا',1],['۳ روز بعد',3],['یک هفته',7],['بدون مهلت',null]].forEach(([label,k])=>$('quickdue').append(el('button',{type:'button',textContent:label,onclick:()=>{if(k===null)$('due').value='';else{const d=new Date();d.setDate(d.getDate()+k);$('due').value=iso(d)}hint('due','uh')}})));
+  ['📝 فردا امتحان داریم','🏠 فردا کلاس مجازی است','⏰ مهلت تکلیف‌ها را فراموش نکنید','📚 کتاب و دفتر را همراه بیاورید','🎉 عملکرد کلاس عالی بود'].forEach(text=>$('templates').append(el('button',{type:'button',textContent:text,onclick:()=>{if(!data.news.includes(text)){data.news.push(text);$('news').value=data.news.join('\n');stash()}}})));
+  published=remote?plain(Object.assign(empty(),remote)):null;dirty();
+  $('undo').onclick=()=>{if(removed){data.items.push(removed);removed=null;stash();draw()}$('undo').hidden=true};
+  $('names').value=get('names')||'';$('names').oninput=()=>put('names',$('names').value);
+  const people=()=>$('names').value.split('\n').map(x=>x.trim()).filter(Boolean);
+  const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  $('pick').onclick=()=>{const p=people();$('picked').textContent=p.length?'🎉 '+shuffle(p)[0]:'اول نام‌ها را وارد کنید.'};
+  $('groups').onclick=()=>{const p=shuffle(people()),n=Math.max(2,Math.floor(+$('gsize').value)||4);if(!p.length){$('picked').textContent='اول نام‌ها را وارد کنید.';return}
+    const count=Math.ceil(p.length/n),g=Array.from({length:count},()=>[]);p.forEach((x,i)=>g[i%count].push(x));$('picked').textContent=g.map((x,i)=>'👥 گروه '+(i+1).toLocaleString('fa-IR')+': '+x.join('، ')).join('\n')};
+  let tick=null;const clock=sec=>$('clock').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
+  const total=()=>Math.min(180,Math.max(1,Math.floor(+$('mins').value)||10))*60;
+  const stop=()=>{clearInterval(tick);tick=null};
+  $('mins').oninput=()=>{stop();clock(total())};$('tstop').onclick=()=>{stop();clock(total())};
+  $('tstart').onclick=()=>{stop();const end=Date.now()+total()*1000;clock(total());tick=setInterval(()=>{const left_=Math.max(0,Math.ceil((end-Date.now())/1000));clock(left_);if(!left_){stop();if(navigator.vibrate)navigator.vibrate([400,200,400]);alert('⏰ زمان تمام شد!')}},250)};
+  $('csv').onclick=()=>{const cell=v=>{v=String(v||'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+    const rows=[['درس','توضیح','تاریخ','مهلت','پاسخ‌نامه'],...data.items.map(t=>[t.subject,t.body,fa(t.date),t.due?fa(t.due):'',t.answer?'دارد':'ندارد'])];
+    el('a',{href:URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv'})),download:'homework.csv'}).click()};
+  const keys=['offAt','onAt','dayFrom','dayTo','offText'];
+  const state=()=>$('offstate').textContent=isOff(data)?'🔴 با این تنظیمات، سایت الان خاموش است':'🟢 با این تنظیمات، سایت الان روشن است';
+  const autofill=()=>{keys.forEach(k=>$(k).value=data[k]||'');$('off').checked=!!data.off;state()};
+  keys.forEach(k=>$(k).oninput=()=>{data[k]=$(k).value;stash();state()});
+  $('off').onchange=()=>{data.off=$('off').checked;if(data.off){if(new Date(data.onAt)<=new Date())data.onAt=''}else{if(new Date(data.offAt)<=new Date())data.offAt=''}stash();autofill();
+    if(!data.off&&isOff(data))alert('سایت هنوز به‌خاطر زمان‌بندی خاموش است. زمان‌بندی را پاک کنید.')};
+  $('clearauto').onclick=()=>{data.offAt=data.onAt=data.dayFrom=data.dayTo='';stash();autofill()};
+  setInterval(state,5000);
+  function persian(id,label,time){const input=$(id),native=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
+    const button=el('button',{type:'button'}),clear=el('button',{type:'button',textContent:'✖ پاک',className:'red'}),box=el('div',{hidden:true}),clock=time?el('input',{type:'time',value:'08:00','ariaLabel':'ساعت'}):'';
+    const refresh=()=>{const v=native.get.call(input),day=v.slice(0,10);button.textContent='📅 '+(day?fa(day)+' '+jal(new Date(day+'T12:00')).year.toLocaleString('fa-IR',{useGrouping:false}):'انتخاب تاریخ');if(time&&v)clock.value=v.slice(11,16)};
+    const set=v=>{input.value=v;if(input.oninput)input.oninput();if(input.onchange)input.onchange()};
+    Object.defineProperty(input,'value',{get:()=>native.get.call(input),set:v=>{native.set.call(input,v);refresh()}});
+    button.onclick=()=>{box.hidden=!box.hidden;if(!box.hidden)calendar(box,input.value.slice(0,10),k=>{set(time?k+'T'+(clock.value||'08:00'):k);box.hidden=true})};
+    clear.onclick=()=>{set('');box.hidden=true};if(time)clock.oninput=()=>{if(input.value)set(input.value.slice(0,10)+'T'+(clock.value||'08:00'))};
+    input.hidden=true;const wrap=el('div',{className:'picker',id:id+'-fa'},label?el('div',{textContent:label}):'',button,clear,time?el('label',null,'ساعت',clock):'',box);
+    const host=input.closest('label');(host||input).after(wrap);if(host)host.hidden=true;refresh()}
+  persian('date','📆 تاریخ اعلام');persian('due','⏰ مهلت (اختیاری)');persian('exd','📝 تاریخ امتحان');persian('offAt','🔴 خاموش شدن در',true);persian('onAt','🟢 روشن شدن در',true);
+  $('dh').hidden=$('uh').hidden=true;
+  let token=get('ghtoken')||'';
+  const tstate=()=>$('tstate').textContent=token?'✅ توکن ذخیره شده است':'⚠️ هنوز توکنی وارد نشده است';tstate();
+  $('tsave').onclick=()=>{const v=$('token').value.trim();if(!/^(github_pat_|ghp_)\w+$/.test(v))return alert('توکن درست نیست. باید با github_pat_ شروع شود.');token=v;put('ghtoken',v);$('token').value='';tstate();alert('ذخیره شد ✅ حالا دکمهٔ انتشار مستقیم را بزنید.')};
+  $('tdel').onclick=()=>{token='';put('ghtoken','');tstate()};
+  const base64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(blob)});
+  async function send(){const user=location.hostname.endsWith('.github.io')?location.hostname.split('.')[0]:'ermiauu',repo=location.hostname.endsWith('.github.io')?location.pathname.split('/')[1]:'homework';
+    const url='https://api.github.com/repos/'+user+'/'+repo+'/contents/data.json',headers={Authorization:'Bearer '+token,Accept:'application/vnd.github.object+json'};
+    const old=await fetch(url+'?ref=main&t='+Date.now(),{headers,cache:'no-store'});if(!old.ok&&old.status!=404)throw old.status;
+    const sha=old.ok?(await old.json()).sha:undefined;
+    const content=await base64(new Blob([JSON.stringify(data)]));
+    const r=await fetch(url,{method:'PUT',headers,body:JSON.stringify({message:'update data.json',content,sha,branch:'main'})});if(!r.ok)throw r.status}
+  $('publish').onclick=async()=>{if(!token){alert('اول در تنظیمات، توکن گیت‌هاب را وارد کنید.');document.querySelector('[data-p=settings]').click();$('token').scrollIntoView({block:'center'});return}
+    if(['form','fbform'].some(k=>data[k]&&!isForm(data[k])))return alert('لینک فرم گوگل درست نیست.');
+    if($('subject').value.trim()&&!confirm('تکلیف داخل فرم هنوز ثبت نشده. ادامه می‌دهید؟'))return;
+    if(new Blob([JSON.stringify(data)]).size>20e6)return alert('حجم اطلاعات زیاد است. تکلیف‌ها یا جزوه‌های قدیمی را حذف کنید.');
+    const b=$('publish');b.disabled=true;b.textContent='⏳ در حال انتشار...';
+    try{stash();const sent=plain(data);await send();published=sent;dirty();alert('منتشر شد 🎉 چند دقیقه دیگر دانش‌آموزان می‌بینند.')}
+    catch(e){alert(e===401?'توکن اشتباه یا منقضی شده است.':e===403||e===404?'توکن اجازهٔ نوشتن ندارد. دسترسی Contents را روی Read and write بگذارید و مخزن homework را انتخاب کنید.':e===409||e===422?'هم‌زمانی پیش آمد. چند لحظه بعد دوباره بزنید.':'انتشار ناموفق بود. اینترنت یا VPN را بررسی کنید.')}
+    b.disabled=false;b.textContent='🚀 انتشار مستقیم'};
+  fill();autofill();reset();draw();$('msg').hidden=true;$('app').hidden=false});
+</script></body></html>
