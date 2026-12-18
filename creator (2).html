@@ -1,0 +1,41 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>پنل سازنده</title><link rel="manifest" href="creator-manifest.json"><meta name="theme-color" content="#7c3aed"><link rel="icon" href="creator-icon-192.png">
+<style>
+:root{--a:#7c3aed;--bg:#f3f0ff;--card:#fff;--line:#ddd6fe;--text:#1e1b4b}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Tahoma,sans-serif;background:var(--bg);color:var(--text);padding:14px 14px 80px;max-width:720px;margin:auto}
+h1{font-size:20px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+input,textarea,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;margin:5px 0;font:inherit;background:#fff;color:var(--text)}
+button{background:var(--a);color:#fff;border:0;border-radius:10px;padding:10px 14px;font:inherit;margin:4px 0}button.red{background:#dc2626}button.g{background:#64748b}
+.it{border:1px dashed var(--line);border-radius:12px;padding:8px;margin:6px 0}small{opacity:.7}
+</style></head><body>
+<h1>🛠 پنل سازنده · Ermisoft</h1>
+<div class="card"><h3>🔑 اتصال</h3><p><small>توکن گیت‌هاب با دسترسی Contents و Issues (Read and write) برای همین مخزن. فقط در همین مرورگر ذخیره می‌شود. هر کس توکن ندارد نمی‌تواند چیزی منتشر کند.</small></p>
+<input id="tok" type="password" placeholder="github_pat_..." dir="ltr"><button id="con">اتصال و بارگذاری</button> <span id="st"></span></div>
+<div id="main" hidden>
+<div class="card"><h3>➕ گزینهٔ جدید برای ادمین</h3>
+<select id="ty"><option value="notice">📣 اعلان (بالای تب سازنده)</option><option value="card">🗂 کارت (عنوان + متن)</option><option value="link">🔗 دکمهٔ لینک</option></select>
+<input id="ti" placeholder="عنوان"><textarea id="tx" rows="3" placeholder="متن"></textarea><input id="ur" placeholder="لینک (فقط برای دکمهٔ لینک) https://..." dir="ltr">
+<button id="add">افزودن</button></div>
+<div class="card"><h3>📋 گزینه‌های فعلی</h3><div id="list"></div></div>
+<div class="card"><h3>📞 راه تماس</h3><input id="ct" placeholder="مثلاً @ErMiYaKh در سروش"><input id="cu" placeholder="لینک تماس" dir="ltr"></div>
+<button id="pub" style="width:100%;font-size:16px">🚀 انتشار برای ادمین</button>
+<div class="card"><h3>🎫 درخواست‌های ادمین</h3><button id="tkr" class="g">بروزرسانی</button><div id="tks"></div></div>
+</div>
+<script>
+const $=i=>document.getElementById(i),hub=location.hostname.endsWith('.github.io'),user=hub?location.hostname.split('.')[0]:'ermiauu',repo=hub?location.pathname.split('/')[1]:'homework';
+const API='https://api.github.com/repos/'+user+'/'+repo,H=()=>({Authorization:'Bearer '+localStorage.getItem('ctok'),Accept:'application/vnd.github+json'});
+const b64=s=>btoa(unescape(encodeURIComponent(s))),unb=s=>decodeURIComponent(escape(atob(s.replace(/\s/g,''))));
+let ext={items:[],replies:[],contact:{},tk:{}},sha=null;
+function draw(){$('list').replaceChildren(...ext.items.map((x,i)=>{const d=document.createElement('div');d.className='it';d.textContent=({notice:'📣',card:'🗂',link:'🔗'}[x.type])+' '+x.title+(x.text?' — '+x.text:'');const b=document.createElement('button');b.className='red';b.textContent='حذف';b.onclick=()=>{ext.items.splice(i,1);draw()};d.append(document.createElement('br'),b);return d}));$('ct').value=ext.contact.text||'';$('cu').value=ext.contact.url||''}
+async function load(){const r=await fetch(API+'/contents/ext.json?t='+Date.now(),{headers:H()});if(r.status==404){sha=null;return}if(!r.ok)throw r.status;const j=await r.json();sha=j.sha;ext=Object.assign({items:[],replies:[],contact:{},tk:{}},JSON.parse(unb(j.content)))}
+$('con').onclick=async()=>{const v=$('tok').value.trim();if(v)localStorage.setItem('ctok',v);try{$('st').textContent='…';await load();$('main').hidden=false;$('st').textContent='✅ متصل';draw();tickets()}catch(e){$('st').textContent='❌ خطا '+e}};
+$('add').onclick=()=>{const t=$('ti').value.trim();if(!t)return alert('عنوان لازم است');const u=$('ur').value.trim();if($('ty').value=='link'&&!/^https?:\/\//.test(u))return alert('لینک باید با https شروع شود');ext.items.push({id:Date.now().toString(36),type:$('ty').value,title:t,text:$('tx').value.trim(),url:u});['ti','tx','ur'].forEach(i=>$(i).value='');draw()};
+async function ensureIssue(){if(ext.tk&&ext.tk.issue)return;const r=await fetch(API+'/issues',{method:'POST',headers:H(),body:JSON.stringify({title:'support (tickets)',body:'درخواست‌های پشتیبانی ادمین'})});if(!r.ok)throw 'issue '+r.status;ext.tk={issue:(await r.json()).number}}
+$('pub').onclick=async()=>{try{ext.contact={text:$('ct').value.trim(),url:$('cu').value.trim()};await ensureIssue();ext.ver=Date.now();await load0();const body={message:'ext',content:b64(JSON.stringify(ext)),branch:'main'};if(sha)body.sha=sha;const r=await fetch(API+'/contents/ext.json',{method:'PUT',headers:H(),body:JSON.stringify(body)});if(!r.ok)throw r.status;sha=(await r.json()).content.sha;alert('منتشر شد ✅ (چند دقیقه تا اعمال گیت‌هاب‌پیجز)')}catch(e){alert('خطا: '+e)}};
+async function load0(){const r=await fetch(API+'/contents/ext.json?t='+Date.now(),{headers:H()});if(r.ok)sha=(await r.json()).sha}
+async function tickets(){const n=ext.tk&&ext.tk.issue;if(!n){$('tks').textContent='هنوز چیزی منتشر نشده.';return}const r=await fetch(API+'/issues/'+n+'/comments?per_page=100',{headers:H()});if(!r.ok){$('tks').textContent='خطا '+r.status;return}const L=await r.json(),out=[];
+ for(const c of L){if(!c.body.startsWith('TK:'))continue;let t;try{t=JSON.parse(c.body.slice(3))}catch(e){continue}const d=document.createElement('div');d.className='it';const h=document.createElement('b');h.textContent=t.title;const p=document.createElement('p');p.textContent=(t.n||'ادمین')+': '+t.text;d.append(h,p);
+  const done=(ext.replies||[]).find(x=>x.to==t.id);if(done){const s=document.createElement('small');s.textContent='✅ پاسخ داده‌اید: '+done.text;d.append(s)}else{const i=document.createElement('input');i.placeholder='پاسخ…';const b=document.createElement('button');b.textContent='ثبت پاسخ';b.onclick=()=>{if(!i.value.trim())return;ext.replies.push({to:t.id,text:i.value.trim(),ts:Date.now()});b.textContent='✅ برای ارسال «انتشار» را بزن';b.disabled=true};d.append(i,b)}out.push(d)}
+ $('tks').replaceChildren(...(out.length?out.reverse():[document.createTextNode('درخواستی نیست.')]))}
+$('tkr').onclick=()=>tickets();
+if(localStorage.getItem('ctok'))$('con').click();
+</script></body></html>
