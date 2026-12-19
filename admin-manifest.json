@@ -1,8 +1,7 @@
 {
  "id": "/homework/admin.html",
- "name": "مدیریت تکالیف",
- "short_name": "مدیر",
- "description": "پنل مدیریت تکالیف کلاس (فقط برای معلم)",
+ "name": "ادمین کلاس",
+ "short_name": "ادمین",
  "lang": "fa",
  "dir": "rtl",
  "start_url": "admin.html",
@@ -11,10 +10,30 @@
  "orientation": "portrait",
  "background_color": "#eef0fb",
  "theme_color": "#4f46e5",
- "categories": ["education"],
  "icons": [
   {"src": "admin-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
   {"src": "admin-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
   {"src": "admin-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ],
+ "description": "مینی‌برنامهٔ ادمین کلاس برای ارسال تکلیف",
+ "categories": ["education"],
+ "display_override": ["standalone", "minimal-ui"],
+ "launch_handler": {"client_mode": "navigate-existing"},
+ "handle_links": "preferred",
+ "prefer_related_applications": false,
+ "related_applications": [],
+ "edge_side_panel": {"preferred_width": 400},
+ "shortcuts": [
+  {
+   "name": "باز کردن پنل ادمین",
+   "short_name": "ادمین",
+   "description": "ارسال تکلیف",
+   "url": "admin.html",
+   "icons": [{"src": "admin-icon-192.png", "sizes": "192x192", "type": "image/png"}]
+  }
+ ],
+ "screenshots": [
+  {"src": "shot-admin-1.png", "sizes": "540x960", "type": "image/png", "form_factor": "narrow", "label": "ادمین کلاس"},
+  {"src": "shot-admin-wide.png", "sizes": "1280x720", "type": "image/png", "form_factor": "wide", "label": "ادمین کلاس"}
  ]
 }
