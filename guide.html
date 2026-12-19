@@ -1,0 +1,18 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>راهنمای نهایی پروژه</title>
+<style>body{font-family:system-ui,Tahoma,sans-serif;max-width:720px;margin:auto;padding:16px;line-height:1.9;background:#f6f4ff;color:#1e1b4b}h1{font-size:22px}h2{font-size:17px;border-bottom:2px solid #c4b5fd;padding-bottom:4px;margin-top:26px}code{background:#ede9fe;padding:1px 6px;border-radius:6px;direction:ltr;display:inline-block}li{margin:4px 0}</style></head><body>
+<h1>🎓 تکالیف کلاس — راهنمای نهایی</h1><p>ساخته‌شده توسط ارمیا · Ermisoft. سایت رایگان روی GitHub Pages: <code>https://ermiauu.github.io/homework/</code></p>
+<h2>۱) فایل‌های مخزن (همه در ریشه، بدون پوشه)</h2><ul>
+<li><code>index.html</code> سایت دانش‌آموز · <code>admin.html</code> مینی‌ادمین · <code>creator.html</code> ادمین اصلی (سازنده) · <code>ext.html</code> ابزار گزینه‌ها و تیکت‌ها</li>
+<li><code>sw.js</code> سرویس‌ورکر · <code>manifest.json</code> <code>admin-manifest.json</code> <code>creator-manifest.json</code></li>
+<li>آیکون‌ها: <code>icon-192.png</code> <code>icon-512.png</code> <code>admin-icon*.png</code> <code>creator-icon*.png</code> · اسکرین‌شات‌ها: <code>shot-*.png</code></li>
+<li>خودکار ساخته می‌شوند: <code>data.json</code> (رمزگذاری‌شده) و <code>ext.json</code> · فایل‌های تکلیف در پوشهٔ <code>files</code></li></ul>
+<p>اگر چیزی کار نکرد: پنل سازنده ← تنظیمات ← «🩺 بررسی سلامت سایت» نشان می‌دهد کدام فایل گم شده.</p>
+<h2>۲) نقش‌ها</h2><ul><li><b>سازنده (creator.html):</b> همه‌کاره — تکلیف، کد‌ها، امنیت، چت، پرو، صندوق، گزارش، پشتیبان‌گیری. ورود با نام کاربری و رمز یا PIN شش‌رقمی.</li>
+<li><b>مینی‌ادمین (admin.html):</b> فقط تکلیف+فایل می‌فرستد؛ سازنده در «📥 صندوق» تأیید می‌کند. با کدی که «نماینده» شده وارد می‌شود.</li>
+<li><b>دانش‌آموز (index.html):</b> فقط می‌بیند و دانلود می‌کند، پرسش و نظر می‌دهد، چت و پرو دارد.</li></ul>
+<h2>۳) کار روزمره</h2><ol><li>تکلیف را در پنل سازنده بساز ← «انتشار مستقیم».</li><li>هر چند روز «📥 صندوق» را ببین (پرسش‌ها، نظرها، تیکت‌ها، پیشنهاد مینی‌ادمین).</li><li>هر ماه پشتیبان کامل بگیر و در گوشی نگه دار.</li><li>هر ترم «تغییر همهٔ کدها» را بزن و کد‌ها را دوباره بده.</li></ol>
+<h2>۴) امنیت</h2><ul><li>توکن انتشار و رمز را هرگز در چت یا جایی نفرست. توکن‌ها را با تاریخ انقضا و فقط برای مخزن <code>homework</code> بساز.</li><li>توکن Issues (ذخیرهٔ دائمی) دست همهٔ دارندگان کد است؛ جدا از توکن انتشار نگهش دار.</li><li>کارت «🛡 امنیت»: سن توکن‌ها، ورود ناموفق، تغییر کدها.</li><li>قفل کپی، فیلتر کلمات، قفل ۱۰ روزهٔ حذف حساب و قفل اسم سمت مرورگرند و دور زدنشان ممکن است. تکلیف محرمانه را با «قفل تکلیف با رمز» بگذار.</li></ul>
+<h2>۵) برنامه‌ها (APK)</h2><p>در <code>pwabuilder.com</code> برای هر پنل جدا بساز. Package ID‌ها: <code>io.github.ermiauu.homework</code> · <code>io.github.ermiauu.homeworkadmin</code> · <code>io.github.ermiauu.homeworkcreator</code>. فقط فایل <code>signed.apk</code> نصب می‌شود. با آپلود فایل جدید در گیت‌هاب، برنامه خودش به‌روز می‌شود؛ ساخت دوباره لازم نیست.</p>
+<h2>۶) محدودیت‌های ذاتی (گیت‌هاب پیج‌ها سرور ندارد)</h2><ul><li>حساب کاربری واقعی، پیامک، ورود دو مرحله‌ای، Push واقعی و جلوگیری قطعی از اسپم ممکن نیست.</li><li>در ایران بدون VPN گیت‌هاب و ntfy ممکن است کند یا بسته باشد.</li><li>گیت‌هاب سقف تعداد درخواست دارد؛ برای یک کلاس مناسب است نه صدها نفر.</li><li>اگر روزی به این سطح رسیدی، مهاجرت به یک سرور ارزان (Cloudflare Workers / Supabase) راه درست است.</li></ul>
+<h2>۷) نگه‌داری نسخه‌ها</h2><p>فایل‌های آخر را از چت دانلود و نگه دار (یا پشتیبان zip). تغییرات بعدی را فقط می‌شود روی همین فایل‌ها یا با دستیار انجام داد.</p>
+<p style="text-align:center;margin-top:30px">💜 ساخته‌شده با عشق توسط ارمیا · Ermisoft</p></body></html>
