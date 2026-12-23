@@ -1,0 +1,18 @@
+{
+ "items": [
+  {
+   "id": "w1",
+   "type": "notice",
+   "title": "خوش آمدی",
+   "text": "این تب پیام‌های سازنده است. برای هر مشکلی از بخش پشتیبانی تیکت بزن.",
+   "url": ""
+  }
+ ],
+ "replies": [],
+ "contact": {
+  "text": "@ErMiYaKh در سروش",
+  "url": "https://splus.ir/ErMiYaKh"
+ },
+ "tk": {},
+ "ver": 1
+}
